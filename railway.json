@@ -1,0 +1,7 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "deploy": {
+    "startCommand": "python manage.py migrate --noinput && python manage.py createcachetable && gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2 --access-logfile -",
+    "restartPolicyType": "ON_FAILURE"
+  }
+}
