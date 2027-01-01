@@ -9,9 +9,19 @@ from django.dispatch import receiver
 from accounts.models import Region, phone_validator
 
 
+# Kirill harflarini lotinga: "квартира" va "kvartira" bir xil qidiriladi
+CYRILLIC = {
+    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo", "ж": "j", "з": "z",
+    "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r",
+    "с": "s", "т": "t", "у": "u", "ф": "f", "х": "x", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sh",
+    "ъ": "", "ы": "i", "ь": "", "э": "e", "ю": "yu", "я": "ya", "ў": "o'", "қ": "q", "ғ": "g'", "ҳ": "h",
+}
+
+
 def normalize(text):
-    """Qidiruv uchun: kichik harf va bitta xil apostrof (oʻ, o’, o` hammasi o')."""
-    return re.sub("[ʻʼ’‘`]", "'", text.replace("\0", "")).lower()
+    """Qidiruv uchun: kichik harf, bitta xil apostrof (oʻ, o’, o` hammasi o'), kirill → lotin."""
+    text = re.sub("[ʻʼ’‘`]", "'", text.replace("\0", "")).lower()
+    return "".join(CYRILLIC.get(ch, ch) for ch in text)
 
 
 class Category(models.Model):
