@@ -305,5 +305,6 @@ class CyrillicSearchTests(TestCase):
     def test_russian_query_finds_latin_ad(self):
         from .models import normalize
         self.assertEqual(normalize("Квартира"), normalize("kvartira"))
-        self.assertEqual(normalize("ташкент"), "tashkent")
+        self.assertEqual(normalize("ташкент"), "toshkent")
         self.assertEqual(normalize("O‘zbek"), "o'zbek")
+        self.assertEqual(normalize("Ташкент"), normalize("Toshkent"))

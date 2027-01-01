@@ -21,7 +21,9 @@ CYRILLIC = {
 def normalize(text):
     """Qidiruv uchun: kichik harf, bitta xil apostrof (oʻ, o’, o` hammasi o'), kirill → lotin."""
     text = re.sub("[ʻʼ’‘`]", "'", text.replace("\0", "")).lower()
-    return "".join(CYRILLIC.get(ch, ch) for ch in text)
+    text = "".join(CYRILLIC.get(ch, ch) for ch in text)
+    # Shahar nomi: "Toshkent" va "Ташкент" bir xil topiladi
+    return text.replace("tashkent", "toshkent")
 
 
 class Category(models.Model):
